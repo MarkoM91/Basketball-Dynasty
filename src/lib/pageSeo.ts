@@ -4,7 +4,7 @@ import {
 } from '../seo';
 import { guideFaqJsonLd, howToJsonLd } from '../content/guide';
 import { compareFaqJsonLd } from '../content/compare';
-import { capDraftJsonLd, lotteryJsonLd, luxuryTaxJsonLd, maxContractJsonLd } from '../content/capTools';
+import { perfectSeasonJsonLd, lotteryJsonLd, mockDraftJsonLd, luxuryTaxJsonLd, maxContractJsonLd } from '../content/capTools';
 
 /** Shared by the static publisher and client navigation so their metadata stays aligned. */
 export function getPageSeo(pathname: string) {
@@ -29,7 +29,8 @@ export function getPageSeo(pathname: string) {
   ];
   const jsonLd: Record<string, object | null> = {
     'seo-jsonld-app': path === '/draft-lottery-simulator' ? lotteryJsonLd()
-      : path === '/cap-draft' ? capDraftJsonLd()
+      : path === '/mock-draft-simulator' ? mockDraftJsonLd()
+      : path === '/82-0-challenge' ? perfectSeasonJsonLd()
       : path === '/luxury-tax-calculator' ? luxuryTaxJsonLd()
       : path === '/max-contract-calculator' ? maxContractJsonLd()
       : webApplicationJsonLd(),

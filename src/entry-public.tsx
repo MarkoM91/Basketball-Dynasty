@@ -6,7 +6,8 @@ import { GuideScreen } from './screens/GuideScreen';
 import { CompareScreen } from './components/LandingCompareSection';
 import { LuxuryTaxScreen } from './screens/LuxuryTaxScreen';
 import { LotteryScreen } from './screens/LotteryScreen';
-import { CapDraftScreen } from './screens/CapDraftScreen';
+import { MockDraftScreen } from './screens/MockDraftScreen';
+import { PerfectSeasonScreen } from './screens/PerfectSeasonScreen';
 import { MaxContractScreen } from './screens/MaxContractScreen';
 import { PUBLIC_PAGES } from './seo';
 import { getPageSeo } from './lib/pageSeo';
@@ -18,7 +19,8 @@ const screens = {
   '/compare': CompareScreen,
   '/luxury-tax-calculator': LuxuryTaxScreen,
   '/draft-lottery-simulator': LotteryScreen,
-  '/cap-draft': CapDraftScreen,
+  '/mock-draft-simulator': MockDraftScreen,
+  '/82-0-challenge': PerfectSeasonScreen,
   '/max-contract-calculator': MaxContractScreen,
 };
 

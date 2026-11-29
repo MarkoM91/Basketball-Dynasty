@@ -55,6 +55,14 @@ export const PUBLIC_PAGES: Record<
     changefreq: 'monthly',
     priority: 0.85,
   },
+  '/mock-draft-simulator': {
+    title: '2027 NBA Mock Draft Simulator (New Lottery Rules) | Basketball Dynasty',
+    description:
+      'Free 2027 NBA mock draft simulator: run the new 3-2-1 lottery, then draft real prospects for your team while AI teams pick by talent and need. One or two rounds.',
+    h1: '2027 NBA mock draft simulator',
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
   '/draft-lottery-simulator': {
     title: 'NBA Draft Lottery Simulator 2027 (New 3-2-1 Odds) | Basketball Dynasty',
     description:
@@ -63,11 +71,11 @@ export const PUBLIC_PAGES: Record<
     changefreq: 'weekly',
     priority: 0.9,
   },
-  '/cap-draft': {
-    title: 'Cap Draft: Daily NBA Salary Cap Puzzle | Basketball Dynasty',
+  '/82-0-challenge': {
+    title: '82-0 Challenge: Spin NBA Teams, Build a Perfect Season | Basketball Dynasty',
     description:
-      'A free daily NBA puzzle: build the best lineup of real players without going over the salary cap. Same pool for everyone, new puzzle every day. Share your score.',
-    h1: 'Cap Draft: the daily NBA salary cap puzzle',
+      'Free NBA game: spin six random teams, pick one real player from each, and play an 82-game season. Can your team go 82-0? New daily challenge every day.',
+    h1: 'The 82-0 Challenge',
     changefreq: 'daily',
     priority: 0.9,
   },

@@ -3,7 +3,8 @@ import { TAX_BRACKET } from '../engine/nbaCapRules';
 import { SITE_URL } from '../seo';
 
 export const NBA_TOOLS = [
-  { href: '/cap-draft', title: 'Cap Draft: daily NBA puzzle', description: 'Build the best lineup under the salary cap. New puzzle every day.' },
+  { href: '/82-0-challenge', title: '82-0 Challenge', description: 'Spin six NBA teams, pick one player from each, chase a perfect season.' },
+  { href: '/mock-draft-simulator', title: '2027 mock draft simulator', description: 'Run the lottery, then draft for your team against AI front offices.' },
   { href: '/draft-lottery-simulator', title: 'Draft lottery simulator', description: "Run the 2027 lottery with the NBA's new 3-2-1 odds." },
   { href: '/luxury-tax-calculator', title: 'Luxury tax calculator', description: "A team's 2026-27 tax bill, bracket by bracket." },
   { href: '/max-contract-calculator', title: 'Max contract calculator', description: 'What a max deal is worth, year by year.' },
@@ -107,39 +108,66 @@ export const LOTTERY_FAQ = [
   },
 ];
 
-export const CAP_DRAFT_FAQ = [
+export const PERFECT_SEASON_FAQ = [
   {
-    question: 'How do you play Cap Draft?',
-    answer: 'Pick two guards, two forwards and a center from the day\'s pool of real NBA players without going over the $110M budget. Your score is the total of their ratings. Everyone gets the same pool, and a new one starts every day at midnight UTC.',
+    question: 'How does the 82-0 Challenge work?',
+    answer: 'You spin six random NBA teams, one at a time, and take one real player from each: two guards, two forwards, a center and a sixth man. Then your team plays an 82-game season against the real 2026-27 rosters.',
   },
   {
-    question: 'What do the squares in my result mean?',
-    answer: 'One square per player you picked: green if he is in the best possible lineup for that day, yellow if not.',
+    question: 'Has anyone gone 82-0?',
+    answer: 'In the real NBA, no: the best record ever is 73-9. In the challenge it happens, but rarely. Even a great draft usually loses a few games, because every game carries some luck.',
   },
   {
-    question: 'Where do the salaries and ratings come from?',
-    answer: 'Salaries are 2026-27 figures from ESPN\'s public roster feed. Ratings are Basketball Dynasty\'s own, built from each player\'s recent NBA statistics.',
+    question: 'Is it the same for everyone?',
+    answer: 'The daily challenge is: everyone gets the same six teams in the same order, and the same team plays the same season. Unlimited mode spins new teams every game.',
+  },
+  {
+    question: 'Where do the players and ratings come from?',
+    answer: "Rosters are real 2026-27 NBA rosters from ESPN's public feed. Ratings are Basketball Dynasty's own, built from each player's recent NBA statistics.",
   },
 ];
+
+export const MOCK_DRAFT_FAQ = [
+  {
+    question: 'How does the 2027 mock draft simulator work?',
+    answer: 'Pick a team (or just watch), choose one or two rounds, and run the new 3-2-1 lottery or use the order by record. AI teams then draft from the big board, leaning toward positions their real rosters lack, and you make your own team\'s picks.',
+  },
+  {
+    question: 'How is the 2027 draft order set?',
+    answer: 'Under the new rules, all 16 lottery picks are drawn. Picks 17 to 30 go to the other teams, worst record first. In round 2, the lottery order is reversed for picks 31 to 46, then the other teams pick worst record first.',
+  },
+  {
+    question: 'Are traded picks included?',
+    answer: 'No. Each team uses its own picks. Many 2027 picks have been traded with protections; this simulator doesn\'t model those.',
+  },
+  {
+    question: 'Who are the top 2027 NBA draft prospects?',
+    answer: 'Kansas forward Tyran Stokes tops most boards, with Arkansas guard Jordan Smith Jr., Arizona guard Caleb Holt, Georgia wing Kanon Catchings and Slovenian wing Stefan Joksimovic close behind. The board here blends several public boards and is updated during the season.',
+  },
+];
+
+export function mockDraftJsonLd() {
+  return [appLd('2027 NBA Mock Draft Simulator', '/mock-draft-simulator', 'Run the 2027 NBA draft lottery and a full mock draft with real prospects.'), faqLd(MOCK_DRAFT_FAQ)];
+}
 
 export function lotteryJsonLd() {
   return [appLd('NBA Draft Lottery Simulator', '/draft-lottery-simulator', 'Simulate the 2027 NBA draft lottery with the new 3-2-1 odds.'), faqLd(LOTTERY_FAQ)];
 }
 
-export function capDraftJsonLd() {
+export function perfectSeasonJsonLd() {
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'VideoGame',
-      name: 'Cap Draft',
-      url: `${SITE_URL}/cap-draft`,
-      genre: ['Puzzle', 'Sports'],
+      name: '82-0 Challenge',
+      url: `${SITE_URL}/82-0-challenge`,
+      genre: ['Sports', 'Puzzle'],
       gamePlatform: 'Web browser',
       applicationCategory: 'Game',
       operatingSystem: 'Any (browser)',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'A daily NBA puzzle: build the best lineup of real players under the salary cap.',
+      description: 'Spin six NBA teams, take one real player from each, and see if your team can go 82-0.',
     },
-    faqLd(CAP_DRAFT_FAQ),
+    faqLd(PERFECT_SEASON_FAQ),
   ];
 }
