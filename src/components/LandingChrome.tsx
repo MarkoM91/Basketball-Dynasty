@@ -269,8 +269,11 @@ export function LandingFooter({ logoLinksHome = true }: LandingChromeProps) {
           <Link to="/compare" className="btn btn-ghost landing-guide-link">
             Compare
           </Link>
-          <Link to="/cap-draft" className="btn btn-ghost landing-guide-link">
-            Cap Draft
+          <Link to="/82-0-challenge" className="btn btn-ghost landing-guide-link">
+            82-0 Challenge
+          </Link>
+          <Link to="/mock-draft-simulator" className="btn btn-ghost landing-guide-link">
+            Mock draft
           </Link>
           <Link to="/draft-lottery-simulator" className="btn btn-ghost landing-guide-link">
             Lottery simulator

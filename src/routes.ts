@@ -22,7 +22,7 @@ export const SCREEN_PATHS: Record<ScreenId, string> = {
 };
 
 /** Marketing/help pages — never hijacked by in-game screen navigation. */
-export const PUBLIC_PATHS = ['/', '/start', '/guide', '/compare', '/draft-lottery-simulator', '/cap-draft', '/luxury-tax-calculator', '/max-contract-calculator'] as const;
+export const PUBLIC_PATHS = ['/', '/start', '/guide', '/compare', '/mock-draft-simulator', '/draft-lottery-simulator', '/82-0-challenge', '/luxury-tax-calculator', '/max-contract-calculator'] as const;
 
 const PATH_TO_SCREEN = Object.fromEntries(
   Object.entries(SCREEN_PATHS).map(([screen, path]) => [path, screen]),

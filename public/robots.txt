@@ -4,7 +4,8 @@ Allow: /start
 Allow: /guide
 Allow: /compare
 Allow: /draft-lottery-simulator
-Allow: /cap-draft
+Allow: /mock-draft-simulator
+Allow: /82-0-challenge
 Allow: /luxury-tax-calculator
 Allow: /max-contract-calculator
 
