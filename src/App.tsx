@@ -28,11 +28,8 @@ import { TeamRosterScreen } from './screens/TeamRosterScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { ContractRenewalsScreen } from './screens/ContractRenewalsScreen';
 import { CompareScreen } from './components/LandingCompareSection';
-import { LuxuryTaxScreen } from './screens/LuxuryTaxScreen';
-import { LotteryScreen } from './screens/LotteryScreen';
 import { MockDraftScreen } from './screens/MockDraftScreen';
 import { PerfectSeasonScreen } from './screens/PerfectSeasonScreen';
-import { MaxContractScreen } from './screens/MaxContractScreen';
 
 function AnalyticsTracker() {
   const location = useLocation();
@@ -62,11 +59,8 @@ export default function App() {
             <Route path="/start" element={<OnboardingScreen />} />
             <Route path="/guide" element={<GuideScreen />} />
             <Route path="/compare" element={<CompareScreen />} />
-            <Route path="/luxury-tax-calculator" element={<LuxuryTaxScreen />} />
-            <Route path="/draft-lottery-simulator" element={<LotteryScreen />} />
             <Route path="/mock-draft-simulator" element={<MockDraftScreen />} />
             <Route path="/82-0-challenge" element={<PerfectSeasonScreen />} />
-            <Route path="/max-contract-calculator" element={<MaxContractScreen />} />
             <Route element={<RequireFranchise />}>
               <Route element={<GameLayout />}>
                 <Route path="/office" element={<HomeScreen />} />

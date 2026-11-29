@@ -275,15 +275,6 @@ export function LandingFooter({ logoLinksHome = true }: LandingChromeProps) {
           <Link to="/mock-draft-simulator" className="btn btn-ghost landing-guide-link">
             Mock draft
           </Link>
-          <Link to="/draft-lottery-simulator" className="btn btn-ghost landing-guide-link">
-            Lottery simulator
-          </Link>
-          <Link to="/luxury-tax-calculator" className="btn btn-ghost landing-guide-link">
-            Luxury tax calculator
-          </Link>
-          <Link to="/max-contract-calculator" className="btn btn-ghost landing-guide-link">
-            Max contract calculator
-          </Link>
           <a href="https://discord.gg/Uh7Z9j6uS" className="btn btn-ghost landing-guide-link" target="_blank" rel="noopener">
             Discord
           </a>

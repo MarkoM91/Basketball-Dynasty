@@ -50,7 +50,7 @@ A player's maximum salary is a share of the cap that grows with his years in the
 
 ## Why trades and free agency are linked
 
-Over-cap teams can't add salary in free agency, so they add it by trade, and trades have their own salary-matching rules. To see what a max deal is worth year by year, try the free [NBA max contract calculator](/max-contract-calculator).
+Over-cap teams can't add salary in free agency, so they add it by trade, and trades have their own salary-matching rules.
 
 ## How Basketball Dynasty models free agency
 
@@ -76,4 +76,4 @@ No. Basketball Dynasty is an independent game and is not affiliated with the NBA
 
 ---
 
-*Internal links: → /max-contract-calculator, → /luxury-tax-calculator, → /guides/salary-cap, → /guides/player-personalities. CTA: "Run a free agency yourself — play free."*
+*Internal links: → /guides/salary-cap, → /guides/player-personalities. CTA: "Run a free agency yourself — play free."*

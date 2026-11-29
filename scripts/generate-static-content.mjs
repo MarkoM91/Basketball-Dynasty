@@ -117,7 +117,7 @@ function renderMarkdown(markdown) {
       // Editorial note in the source: publish only the linked pages, never the CTA notes.
       flushList();
       flushTable();
-      const paths = [...new Set(trimmed.match(/\/(?:guides\/[a-z-]+|games-like-basketball-gm|luxury-tax-calculator|max-contract-calculator|guide|compare)\b/g) ?? [])];
+      const paths = [...new Set(trimmed.match(/\/(?:guides\/[a-z-]+|games-like-basketball-gm|mock-draft-simulator|82-0-challenge|guide|compare)\b/g) ?? [])];
       if (paths.length) {
         const links = paths.map((path) => `<a href="${hrefFor(path)}">${escapeHtml(NAV_LABELS[path] ?? path)}</a>`).join(' · ');
         html.push(`<p class="source-note">Related: ${links}</p>`);
@@ -234,8 +234,8 @@ const NAV_LABELS = {
   '/guides/game-plan': 'Game plan guide',
   '/guides/player-personalities': 'Player personalities',
   '/guides/nba-free-agency-rules': 'NBA free agency rules',
-  '/luxury-tax-calculator': 'NBA luxury tax calculator',
-  '/max-contract-calculator': 'NBA max contract calculator',
+  '/mock-draft-simulator': '2027 NBA mock draft simulator',
+  '/82-0-challenge': '82-0 Challenge',
   '/guide': 'How to play',
   '/compare': 'Compare games',
 };
@@ -247,7 +247,7 @@ function navFor(page) {
     ['/', 'Home'],
     ['/guide', 'How to play'],
     [`/play?ref=guide-${ref}`, 'Play free'],
-    ['/luxury-tax-calculator', 'Luxury tax calculator'],
+    ['/mock-draft-simulator', 'Mock draft simulator'],
     ...sources
       .map(([, slug]) => slug)
       .filter((slug) => slug !== page.slug)

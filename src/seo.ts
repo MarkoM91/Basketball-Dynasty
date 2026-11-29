@@ -63,36 +63,12 @@ export const PUBLIC_PAGES: Record<
     changefreq: 'weekly',
     priority: 0.9,
   },
-  '/draft-lottery-simulator': {
-    title: 'NBA Draft Lottery Simulator 2027 (New 3-2-1 Odds) | Basketball Dynasty',
-    description:
-      "Free 2027 NBA draft lottery simulator with the new 3-2-1 format: 16 teams, flatter odds and the top-12 floor. Run the lottery or see every team's odds.",
-    h1: 'NBA draft lottery simulator 2027',
-    changefreq: 'weekly',
-    priority: 0.9,
-  },
   '/82-0-challenge': {
     title: '82-0 Challenge: Spin NBA Teams, Build a Perfect Season | Basketball Dynasty',
     description:
       'Free NBA game: spin six random teams, pick one real player from each, and play an 82-game season. Can your team go 82-0? New daily challenge every day.',
     h1: 'The 82-0 Challenge',
     changefreq: 'daily',
-    priority: 0.9,
-  },
-  '/luxury-tax-calculator': {
-    title: 'NBA Luxury Tax Calculator 2026-27: Tax Bill & Repeater Rates | Basketball Dynasty',
-    description:
-      'Free NBA luxury tax calculator: enter a team salary and see the 2026-27 tax bill bracket by bracket, the repeater rate, and what one more contract really costs.',
-    h1: 'NBA luxury tax calculator',
-    changefreq: 'monthly',
-    priority: 0.9,
-  },
-  '/max-contract-calculator': {
-    title: 'NBA Max Contract Calculator 2026-27: Year-by-Year Salary | Basketball Dynasty',
-    description:
-      'Free NBA max contract calculator: see a 2026-27 max deal year by year for 0–6, 7–9 and 10+ year players, re-signing with his own team or signing with a new one.',
-    h1: 'NBA max contract calculator',
-    changefreq: 'monthly',
     priority: 0.9,
   },
   '/compare': {
