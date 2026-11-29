@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LandingFooter, LandingHeader } from '../components/LandingChrome';
 import { NbaToolsNav } from '../components/NbaToolsNav';
+import { DataNote, MissingSalaries, NbaTeamPicker, payrollWithEntries, useNbaData, type NbaTeamRow } from '../components/NbaTeamPicker';
 import {
   CAP_STATUS_LABEL, NBA_CAP, NBA_FIRST_APRON, NBA_SEASON, NBA_SECOND_APRON, NBA_TAX,
   checkMultiTeamTrade, fmtExact, fmtMoney, type SideVerdict, type TradeAsset,
@@ -21,6 +22,25 @@ interface DraftTeam {
   payroll: string;
   hardCapped: boolean;
   players: DraftPlayer[];
+  /** Real NBA team picked from the roster data, if any. */
+  abbr?: string;
+  /** Salaries the user typed for players the data has none for ($M strings, by player name). */
+  entries?: Record<string, string>;
+  /** True once the user typed the payroll themselves (it then overrides the roster sum). */
+  payrollManual?: boolean;
+}
+
+/** What still has to be filled in before this team can get a verdict. */
+function teamNeeds(team: DraftTeam, real: NbaTeamRow | null): string[] {
+  const needs: string[] = [];
+  if (real && !team.payrollManual) {
+    const left = payrollWithEntries(real, team.entries ?? {}).stillMissing.length;
+    if (left) needs.push(`${team.name}: ${left} missing ${left === 1 ? 'salary' : 'salaries'} (or type the real payroll)`);
+  }
+  for (const p of team.players) {
+    if (p.name.trim() && !toDollars(p.salary)) needs.push(`${team.name}: ${p.name}'s salary`);
+  }
+  return needs;
 }
 
 // A worked example so the page (and its prerendered HTML) shows a real verdict straight away.
@@ -42,12 +62,13 @@ const toDollars = (v: string) => {
   return Number.isFinite(n) && n > 0 ? Math.round(n * 1_000_000) : 0;
 };
 const toInput = (n: number) => String(Math.round(n / 100_000) / 10);
+const toExact = (n: number) => String(Math.round(n / 1_000) / 1_000);
 
 // ── Share links: the whole trade lives in ?t= so a link reproduces it exactly. ──
-type Packed = [string, string, 0 | 1, [string, string, number][]][];
+type Packed = [string, string, 0 | 1, [string, string, number][], string?][];
 
 function encodeTrade(teams: DraftTeam[]): string {
-  const packed: Packed = teams.map((t) => [t.name, t.payroll, t.hardCapped ? 1 : 0, t.players.map((p) => [p.name, p.salary, p.to])]);
+  const packed: Packed = teams.map((t) => [t.name, t.payroll, t.hardCapped ? 1 : 0, t.players.map((p) => [p.name, p.salary, p.to]), t.abbr ?? '']);
   const json = JSON.stringify(packed);
   const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json)));
   return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -59,7 +80,9 @@ function decodeTrade(param: string): DraftTeam[] | null {
     const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
     const packed = JSON.parse(new TextDecoder().decode(bytes)) as Packed;
     if (!Array.isArray(packed) || packed.length < 2 || packed.length > 3) return null;
-    return packed.map(([name, payroll, hc, players]) => ({
+    return packed.map(([name, payroll, hc, players, abbr]) => ({
+      abbr: typeof abbr === 'string' && /^[A-Z]{2,4}$/.test(abbr) ? abbr : undefined,
+      payrollManual: true,
       name: String(name).slice(0, 30),
       payroll: String(payroll).slice(0, 10),
       hardCapped: hc === 1,
@@ -137,15 +160,33 @@ function TeamEditor({
   team,
   index,
   teams,
+  data,
   onChange,
   onRemove,
 }: {
   team: DraftTeam;
   index: number;
   teams: DraftTeam[];
+  data: ReturnType<typeof useNbaData>;
   onChange: (next: DraftTeam) => void;
   onRemove?: () => void;
 }) {
+  const real: NbaTeamRow | null = (team.abbr && data?.teams.find((t) => t.a === team.abbr)) || null;
+  const pick = (t: NbaTeamRow | null) => {
+    if (!t) return onChange({ ...team, abbr: undefined, entries: undefined, payrollManual: false });
+    onChange({ ...team, abbr: t.a, name: t.t, payroll: toExact(payrollWithEntries(t, {}).total), players: [], entries: {}, payrollManual: false });
+  };
+  const setEntry = (name: string, value: string) => {
+    if (!real) return;
+    const entries = { ...(team.entries ?? {}), [name]: value };
+    onChange({
+      ...team,
+      entries,
+      payroll: team.payrollManual ? team.payroll : toExact(payrollWithEntries(real, entries).total),
+      // A typed salary also fills that player's row if he's already in the trade.
+      players: team.players.map((p) => (p.name === name ? { ...p, salary: value } : p)),
+    });
+  };
   const multi = teams.length > 2;
   const setPlayer = (i: number, patch: Partial<DraftPlayer>) =>
     onChange({ ...team, players: team.players.map((p, j) => (j === i ? { ...p, ...patch } : p)) });
@@ -153,17 +194,24 @@ function TeamEditor({
   return (
     <fieldset className="tc-side panel">
       <legend className="eyebrow">Team {index + 1}</legend>
+      <NbaTeamPicker data={data} value={team.abbr ?? ''} onPick={pick} />
+      {real && <DataNote data={data} team={real} />}
       <label className="tc-field">
         <span>Team name</span>
         <input value={team.name} onChange={(e) => onChange({ ...team, name: e.target.value })} maxLength={30} />
       </label>
       <label className="tc-field">
         <span>Team salary before the trade ($M)</span>
-        <input inputMode="decimal" value={team.payroll} onChange={(e) => onChange({ ...team, payroll: e.target.value })} />
+        <input inputMode="decimal" value={team.payroll} onChange={(e) => onChange({ ...team, payroll: e.target.value, payrollManual: true })} />
       </label>
+      {real && team.payrollManual && (
+        <button type="button" className="btn btn-ghost tc-link-btn" onClick={() => onChange({ ...team, payrollManual: false, payroll: toExact(payrollWithEntries(real, team.entries ?? {}).total) })}>
+          Use the roster total instead
+        </button>
+      )}
       <div className="tc-presets" role="group" aria-label={`Quick salary presets for team ${index + 1}`}>
         {PRESETS.map((p) => (
-          <button key={p.label} type="button" className="btn btn-ghost" onClick={() => onChange({ ...team, payroll: toInput(p.payroll) })}>
+          <button key={p.label} type="button" className="btn btn-ghost" onClick={() => onChange({ ...team, payroll: toInput(p.payroll), payrollManual: true })}>
             {p.label}
           </button>
         ))}
@@ -172,6 +220,31 @@ function TeamEditor({
         <input type="checkbox" checked={team.hardCapped} onChange={(e) => onChange({ ...team, hardCapped: e.target.checked })} />
         <span>Hard-capped at the first apron (used the full mid-level or bi-annual exception, or took a sign-and-trade)</span>
       </label>
+      {real && (
+        <div className="tc-field">
+          <span>Tap a player to send him</span>
+          <div className="tc-roster">
+            {real.players.map((rp) => {
+              const sent = team.players.some((p) => p.name === rp.n);
+              return (
+                <button
+                  key={rp.n}
+                  type="button"
+                  className={`tc-roster-chip ${sent ? 'is-sent' : ''}`}
+                  disabled={sent || team.players.length >= 8}
+                  onClick={() => onChange({ ...team, players: [...team.players.filter((p) => p.name || p.salary), { name: rp.n, salary: rp.s ? toExact(rp.s) : team.entries?.[rp.n] ?? '', to: firstOther }] })}
+                >
+                  <strong>{rp.n}</strong>
+                  <span className={rp.s || toDollars(team.entries?.[rp.n] ?? '') ? '' : 'is-needed'}>
+                    {rp.s ? fmtMoney(rp.s) : toDollars(team.entries?.[rp.n] ?? '') ? fmtMoney(toDollars(team.entries?.[rp.n] ?? '')) : 'salary needed'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {real && !team.payrollManual && <MissingSalaries team={real} entries={team.entries ?? {}} onChange={setEntry} />}
       <div className="tc-field">
         <span>Players sent out</span>
         {team.players.map((p, i) => (
@@ -227,6 +300,7 @@ function TeamEditor({
 export function TradeCheckerScreen() {
   const page = PUBLIC_PAGES['/trade-checker'];
   const [teams, setTeams] = useState<DraftTeam[]>(initialTeams);
+  const data = useNbaData();
   const [shareState, setShareState] = useState<'idle' | 'copied' | string>('idle');
 
   const result = useMemo(() => {
@@ -234,8 +308,9 @@ export function TradeCheckerScreen() {
       t.players.map((p) => ({ from, to: teams.length === 2 ? 1 - from : p.to, salary: toDollars(p.salary), name: p.name })),
     );
     const parsed = teams.map((t, i) => ({ name: t.name.trim() || `Team ${i + 1}`, payroll: toDollars(t.payroll), hardCappedAtFirstApron: t.hardCapped }));
-    return { ...checkMultiTeamTrade(parsed, assets), empty: assets.every((a) => !a.salary) };
-  }, [teams]);
+    const needs = teams.flatMap((t) => teamNeeds({ ...t, name: t.name.trim() || 'Team' }, (t.abbr && data?.teams.find((d) => d.a === t.abbr)) || null));
+    return { ...checkMultiTeamTrade(parsed, assets), empty: assets.every((a) => !a.salary), needs };
+  }, [teams, data]);
 
   const setTeam = (i: number, next: DraftTeam) => {
     setTeams((ts) => ts.map((t, j) => (j === i ? next : t)));
@@ -287,6 +362,7 @@ export function TradeCheckerScreen() {
               team={t}
               index={i}
               teams={teams}
+              data={data}
               onChange={(next) => setTeam(i, next)}
               onRemove={teams.length > 2 ? () => removeTeam(i) : undefined}
             />
@@ -296,14 +372,24 @@ export function TradeCheckerScreen() {
           <button type="button" className="btn btn-ghost tc-add-team" onClick={addTeam}>+ Make it a 3-team trade</button>
         )}
 
-        <section className={`tc-result panel ${result.ok ? 'is-ok' : 'is-bad'}`} aria-live="polite">
+        <section className={`tc-result panel ${result.needs.length ? 'is-pending' : result.ok ? 'is-ok' : 'is-bad'}`} aria-live="polite">
           <p className="eyebrow">Result</p>
           <h2 className="title-md">
-            {result.empty ? 'Add the salaries each team sends' : result.ok ? 'This trade works on salary' : "This trade doesn't work"}
+            {result.needs.length
+              ? 'Fill in the missing salaries'
+              : result.empty ? 'Add the salaries each team sends' : result.ok ? 'This trade works on salary' : "This trade doesn't work"}
           </h2>
-          {!result.empty && result.sides.map((v, i) => <Verdict key={i} v={v} />)}
+          {result.needs.length > 0 && (
+            <>
+              <p className="tc-verdict-reason">A verdict needs every salary. Still missing:</p>
+              <ul className="tc-needs">
+                {result.needs.map((n) => <li key={n}>{n}</li>)}
+              </ul>
+            </>
+          )}
+          {!result.needs.length && !result.empty && result.sides.map((v, i) => <Verdict key={i} v={v} />)}
           <div className="tc-actions">
-            <button type="button" className="btn btn-primary" onClick={share} disabled={result.empty}>
+            <button type="button" className="btn btn-primary" onClick={share} disabled={result.empty || result.needs.length > 0}>
               {shareState === 'copied' ? 'Link copied' : 'Copy share link'}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => { setTeams(EXAMPLE); setShareState('idle'); }}>
