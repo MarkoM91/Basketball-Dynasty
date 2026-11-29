@@ -32,6 +32,10 @@ export const PERFECT_SEASON_FAQ = [
     answer: 'You spin six random NBA teams, one at a time, and take one real player from each: two guards, two forwards, a center and a sixth man. Then your team plays an 82-game season against the real 2026-27 rosters.',
   },
   {
+    question: 'What is All-time mode?',
+    answer: 'Each spin is a franchise in a random decade, from the 1960s to today: the 1990s Chicago Bulls, the 1980s Los Angeles Lakers, the 1990s Seattle SuperSonics. Every player is rated on his best season with that team in that decade, and your all-time six still play the real 2026-27 league.',
+  },
+  {
     question: 'Has anyone gone 82-0?',
     answer: 'In the real NBA, no: the best record ever is 73-9. In the challenge it happens, but rarely. Even a great draft usually loses a few games, because every game carries some luck.',
   },
@@ -41,7 +45,7 @@ export const PERFECT_SEASON_FAQ = [
   },
   {
     question: 'Where do the players and ratings come from?',
-    answer: "Rosters are real 2026-27 NBA rosters from ESPN's public feed. Ratings are Basketball Dynasty's own, built from each player's recent NBA statistics.",
+    answer: "Today mode uses real 2026-27 NBA rosters from ESPN's public feed. All-time mode uses historical season statistics. Ratings are Basketball Dynasty's own: today's from recent NBA statistics, all-time ones from each player's player efficiency rating and win shares in his best season with that team.",
   },
 ];
 
@@ -80,7 +84,7 @@ export function perfectSeasonJsonLd() {
       applicationCategory: 'Game',
       operatingSystem: 'Any (browser)',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Spin six NBA teams, take one real player from each, and see if your team can go 82-0.',
+      description: "Spin six NBA teams, today's or all-time by decade, take one real player from each, and see if your team can go 82-0.",
     },
     faqLd(PERFECT_SEASON_FAQ),
   ];
