@@ -66,7 +66,7 @@ export const PUBLIC_PAGES: Record<
   '/82-0-challenge': {
     title: '82-0 Challenge: Spin NBA Teams, Build a Perfect Season | Basketball Dynasty',
     description:
-      'Free NBA game: spin six random teams, pick one real player from each, and play an 82-game season. Can your team go 82-0? New daily challenge every day.',
+      'Free NBA game: spin six teams, today or all-time by decade, pick one real player from each, and play an 82-game season. Can your team go 82-0? New daily challenge every day.',
     h1: 'The 82-0 Challenge',
     changefreq: 'daily',
     priority: 0.9,

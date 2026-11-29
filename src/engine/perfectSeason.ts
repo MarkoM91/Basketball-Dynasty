@@ -1,6 +1,7 @@
 /**
- * 82-0 Challenge: spin six random NBA teams, take one real player from each, then play an 82-game
- * season against the real 2026-27 rosters. Daily mode gives everyone the same six spins.
+ * 82-0 Challenge: spin six random NBA teams (today's rosters, or a franchise in a random decade in
+ * All-time mode), take one real player from each, then play an 82-game season against the real
+ * 2026-27 rosters. Daily mode gives everyone the same six spins.
  */
 
 export interface RosterPlayer {
@@ -56,6 +57,22 @@ export function spinTeams(teamAbbrs: string[], seed: number): string[] {
   const pool = [...teamAbbrs];
   const out: string[] = [];
   while (out.length < SLOTS.length && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+  return out;
+}
+
+/**
+ * All-time mode: six spins, each a different franchise in a random decade of its history.
+ * Same seed, same spins.
+ */
+export function spinAllTime<T extends { f: string }>(pools: T[], seed: number): T[] {
+  const rnd = mulberry32(seed * 2246822519 + 101);
+  const franchises = [...new Set(pools.map((p) => p.f))].sort();
+  const out: T[] = [];
+  while (out.length < SLOTS.length && franchises.length) {
+    const f = franchises.splice(Math.floor(rnd() * franchises.length), 1)[0];
+    const eras = pools.filter((p) => p.f === f);
+    out.push(eras[Math.floor(rnd() * eras.length)]);
+  }
   return out;
 }
 
