@@ -27,7 +27,7 @@ export const PUBLIC_PAGES: Record<
   {
     title: string;
     description: string;
-    changefreq: 'weekly' | 'monthly';
+    changefreq: 'daily' | 'weekly' | 'monthly';
     priority: number;
     h1?: string;
   }
@@ -55,12 +55,20 @@ export const PUBLIC_PAGES: Record<
     changefreq: 'monthly',
     priority: 0.85,
   },
-  '/trade-checker': {
-    title: 'NBA Trade Checker 2026-27 — Salary Matching & Apron Rules | Basketball Dynasty',
+  '/draft-lottery-simulator': {
+    title: 'NBA Draft Lottery Simulator 2027 (New 3-2-1 Odds) | Basketball Dynasty',
     description:
-      'Free NBA trade checker: enter each team\'s salary and the contracts they send, and see if the trade works under 2026-27 salary-matching, first apron and second apron rules.',
-    h1: 'NBA trade checker: does this trade work?',
-    changefreq: 'monthly',
+      "Free 2027 NBA draft lottery simulator with the new 3-2-1 format: 16 teams, flatter odds and the top-12 floor. Run the lottery or see every team's odds.",
+    h1: 'NBA draft lottery simulator 2027',
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  '/cap-draft': {
+    title: 'Cap Draft: Daily NBA Salary Cap Puzzle | Basketball Dynasty',
+    description:
+      'A free daily NBA puzzle: build the best lineup of real players without going over the salary cap. Same pool for everyone, new puzzle every day. Share your score.',
+    h1: 'Cap Draft: the daily NBA salary cap puzzle',
+    changefreq: 'daily',
     priority: 0.9,
   },
   '/luxury-tax-calculator': {

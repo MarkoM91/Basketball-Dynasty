@@ -28,8 +28,9 @@ import { TeamRosterScreen } from './screens/TeamRosterScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { ContractRenewalsScreen } from './screens/ContractRenewalsScreen';
 import { CompareScreen } from './components/LandingCompareSection';
-import { TradeCheckerScreen } from './screens/TradeCheckerScreen';
 import { LuxuryTaxScreen } from './screens/LuxuryTaxScreen';
+import { LotteryScreen } from './screens/LotteryScreen';
+import { CapDraftScreen } from './screens/CapDraftScreen';
 import { MaxContractScreen } from './screens/MaxContractScreen';
 
 function AnalyticsTracker() {
@@ -60,8 +61,9 @@ export default function App() {
             <Route path="/start" element={<OnboardingScreen />} />
             <Route path="/guide" element={<GuideScreen />} />
             <Route path="/compare" element={<CompareScreen />} />
-            <Route path="/trade-checker" element={<TradeCheckerScreen />} />
             <Route path="/luxury-tax-calculator" element={<LuxuryTaxScreen />} />
+            <Route path="/draft-lottery-simulator" element={<LotteryScreen />} />
+            <Route path="/cap-draft" element={<CapDraftScreen />} />
             <Route path="/max-contract-calculator" element={<MaxContractScreen />} />
             <Route element={<RequireFranchise />}>
               <Route element={<GameLayout />}>

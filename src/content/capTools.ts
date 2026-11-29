@@ -3,7 +3,8 @@ import { TAX_BRACKET } from '../engine/nbaCapRules';
 import { SITE_URL } from '../seo';
 
 export const NBA_TOOLS = [
-  { href: '/trade-checker', title: 'NBA trade checker', description: 'Does a trade work under salary-matching and apron rules?' },
+  { href: '/cap-draft', title: 'Cap Draft: daily NBA puzzle', description: 'Build the best lineup under the salary cap. New puzzle every day.' },
+  { href: '/draft-lottery-simulator', title: 'Draft lottery simulator', description: "Run the 2027 lottery with the NBA's new 3-2-1 odds." },
   { href: '/luxury-tax-calculator', title: 'Luxury tax calculator', description: "A team's 2026-27 tax bill, bracket by bracket." },
   { href: '/max-contract-calculator', title: 'Max contract calculator', description: 'What a max deal is worth, year by year.' },
 ] as const;
@@ -81,4 +82,64 @@ export function luxuryTaxJsonLd() {
 
 export function maxContractJsonLd() {
   return [appLd('NBA Max Contract Calculator', '/max-contract-calculator', `Calculate an NBA maximum contract for ${NBA_SEASON}, year by year.`), faqLd(MAX_CONTRACT_FAQ)];
+}
+
+export const LOTTERY_FAQ = [
+  {
+    question: 'How does the new NBA draft lottery work in 2027?',
+    answer: 'The NBA approved a new "3-2-1" lottery in May 2026 for the 2027, 2028 and 2029 drafts. Sixteen teams are in it, and all 16 picks are drawn. The three worst teams get 2 balls each, the other seven non-play-in teams 3 each, the four 9th and 10th play-in seeds 2 each, and the two teams that lose the 7-vs-8 play-in game 1 each: 37 balls in all.',
+  },
+  {
+    question: 'What are the odds of the No. 1 pick in 2027?',
+    answer: '8.1% for the seven non-play-in teams outside the bottom three, 5.4% for the three worst teams and for the 9th and 10th play-in seeds, and 2.7% for the two 7-vs-8 play-in losers.',
+  },
+  {
+    question: 'How far can the worst teams fall?',
+    answer: 'The three worst records can fall no lower than 12th. Every other lottery team can fall as far as 16th.',
+  },
+  {
+    question: 'Can a team win the No. 1 pick two years in a row?',
+    answer: 'No. A team can\'t get the No. 1 pick in back-to-back drafts, or a top-5 pick three years in a row. Washington won the 2026 lottery, so it can\'t pick first in 2027. Tick "Won No. 1 last year" for any team this applies to.',
+  },
+  {
+    question: 'Why did the NBA change the lottery?',
+    answer: 'To stop tanking. Under the old system the three worst teams each had a 14% chance at No. 1; now finishing last gives worse odds than finishing just outside the bottom three.',
+  },
+];
+
+export const CAP_DRAFT_FAQ = [
+  {
+    question: 'How do you play Cap Draft?',
+    answer: 'Pick two guards, two forwards and a center from the day\'s pool of real NBA players without going over the $110M budget. Your score is the total of their ratings. Everyone gets the same pool, and a new one starts every day at midnight UTC.',
+  },
+  {
+    question: 'What do the squares in my result mean?',
+    answer: 'One square per player you picked: green if he is in the best possible lineup for that day, yellow if not.',
+  },
+  {
+    question: 'Where do the salaries and ratings come from?',
+    answer: 'Salaries are 2026-27 figures from ESPN\'s public roster feed. Ratings are Basketball Dynasty\'s own, built from each player\'s recent NBA statistics.',
+  },
+];
+
+export function lotteryJsonLd() {
+  return [appLd('NBA Draft Lottery Simulator', '/draft-lottery-simulator', 'Simulate the 2027 NBA draft lottery with the new 3-2-1 odds.'), faqLd(LOTTERY_FAQ)];
+}
+
+export function capDraftJsonLd() {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      name: 'Cap Draft',
+      url: `${SITE_URL}/cap-draft`,
+      genre: ['Puzzle', 'Sports'],
+      gamePlatform: 'Web browser',
+      applicationCategory: 'Game',
+      operatingSystem: 'Any (browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'A daily NBA puzzle: build the best lineup of real players under the salary cap.',
+    },
+    faqLd(CAP_DRAFT_FAQ),
+  ];
 }

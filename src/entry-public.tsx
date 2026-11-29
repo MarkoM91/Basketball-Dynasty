@@ -4,8 +4,9 @@ import { MainMenuScreen } from './screens/MainMenuScreen';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { CompareScreen } from './components/LandingCompareSection';
-import { TradeCheckerScreen } from './screens/TradeCheckerScreen';
 import { LuxuryTaxScreen } from './screens/LuxuryTaxScreen';
+import { LotteryScreen } from './screens/LotteryScreen';
+import { CapDraftScreen } from './screens/CapDraftScreen';
 import { MaxContractScreen } from './screens/MaxContractScreen';
 import { PUBLIC_PAGES } from './seo';
 import { getPageSeo } from './lib/pageSeo';
@@ -15,8 +16,9 @@ const screens = {
   '/start': OnboardingScreen,
   '/guide': GuideScreen,
   '/compare': CompareScreen,
-  '/trade-checker': TradeCheckerScreen,
   '/luxury-tax-calculator': LuxuryTaxScreen,
+  '/draft-lottery-simulator': LotteryScreen,
+  '/cap-draft': CapDraftScreen,
   '/max-contract-calculator': MaxContractScreen,
 };
 

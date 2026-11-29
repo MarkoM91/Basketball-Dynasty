@@ -131,7 +131,8 @@ export function checkSide(side: TradeSide, incomingSalaries: number[]): SideVerd
 
   // 2) Ends at or under the cap (+allowance): absorbed with room.
   if (incoming <= roomMax) {
-    return { ...base, ok: true, maxIncoming: Math.max(roomMax, nonApronMatch(outgoing)), rule: 'Cap room', reason: `${side.name} ends at ${fmtMoney(payrollAfter)}, within the cap (plus the $250K allowance), so no matching is needed.`, warnings };
+    // Absorbed with room: no matching, so combining contracts doesn't trigger the hard cap.
+    return { ...base, ok: true, maxIncoming: Math.max(roomMax, nonApronMatch(outgoing)), rule: 'Cap room', reason: `${side.name} ends at ${fmtMoney(payrollAfter)}, within the cap (plus the $250K allowance), so no matching is needed.`, warnings: [] };
   }
 
   // 3) Over the cap, ends below the first apron: the three-band matching rule (or room, if bigger).

@@ -7,7 +7,8 @@ const pages = [
   { path: '/start', changefreq: 'monthly', priority: '0.9' },
   { path: '/guide', changefreq: 'monthly', priority: '0.85' },
   { path: '/compare', changefreq: 'monthly', priority: '0.85' },
-  { path: '/trade-checker', changefreq: 'monthly', priority: '0.9' },
+  { path: '/draft-lottery-simulator', changefreq: 'weekly', priority: '0.9' },
+  { path: '/cap-draft', changefreq: 'daily', priority: '0.9' },
   { path: '/luxury-tax-calculator', changefreq: 'monthly', priority: '0.9' },
   { path: '/max-contract-calculator', changefreq: 'monthly', priority: '0.9' },
 ];

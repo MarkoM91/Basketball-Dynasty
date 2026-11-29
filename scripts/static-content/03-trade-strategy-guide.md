@@ -27,9 +27,7 @@ When the AI counters, it's showing you its hand. A counter that strips out your 
 
 Value is only half of a trade. The other half is salary. Teams over the cap have to send out enough salary to cover what they take back, and teams over the apron face tighter limits still. Basketball Dynasty enforces NBA-style rules: the trade builder warns you when your cap blocks a deal, and contracts that have expired can't be traded until you re-sign the player.
 
-![Trade checker showing a trade that works for both teams on salary](/promo/guides/trade-checker.jpg "The free NBA trade checker shows how much salary each team can take back.")
-
-Want to test a real NBA deal? The free [NBA trade checker](/trade-checker) applies the 2026-27 salary-matching and apron rules to any trade you can think of.
+Salary also has a price beyond the contract. For a team over the tax line, every extra dollar adds luxury tax. The free [NBA luxury tax calculator](/luxury-tax-calculator) shows what one more contract really costs a taxpaying team.
 
 ## Trade demands are a deadline
 
@@ -71,8 +69,8 @@ Yes. Franchise players move only when the situation justifies it, which keeps th
 Yes. The deadline arrives mid-season, and offers and prices shift as it approaches.
 
 **Do salaries have to match in trades?**
-Yes, for teams over the cap. Try the free NBA trade checker to see how much salary a team can take back.
+Yes, for teams over the cap. A team over the cap has to send out enough salary to cover what it takes back, and apron teams can't take back more than they send.
 
 ---
 
-*Internal links: → /trade-checker, → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*
+*Internal links: → /luxury-tax-calculator, → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*

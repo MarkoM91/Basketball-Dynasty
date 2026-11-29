@@ -117,7 +117,7 @@ function renderMarkdown(markdown) {
       // Editorial note in the source: publish only the linked pages, never the CTA notes.
       flushList();
       flushTable();
-      const paths = [...new Set(trimmed.match(/\/(?:guides\/[a-z-]+|games-like-basketball-gm|trade-checker|guide|compare)\b/g) ?? [])];
+      const paths = [...new Set(trimmed.match(/\/(?:guides\/[a-z-]+|games-like-basketball-gm|luxury-tax-calculator|max-contract-calculator|guide|compare)\b/g) ?? [])];
       if (paths.length) {
         const links = paths.map((path) => `<a href="${hrefFor(path)}">${escapeHtml(NAV_LABELS[path] ?? path)}</a>`).join(' · ');
         html.push(`<p class="source-note">Related: ${links}</p>`);
@@ -176,7 +176,7 @@ function renderMarkdown(markdown) {
   return html.join('\n');
 }
 
-/** Articles live at /x/ (the 200 URL); app pages like /guide and /trade-checker have no slash. */
+/** Articles live at /x/ (the 200 URL); app pages like /guide and the calculators have no slash. */
 function hrefFor(path) {
   return /^\/(?:guides\/|games-like-basketball-gm)/.test(path) ? `${path}/` : path;
 }
@@ -234,7 +234,8 @@ const NAV_LABELS = {
   '/guides/game-plan': 'Game plan guide',
   '/guides/player-personalities': 'Player personalities',
   '/guides/nba-free-agency-rules': 'NBA free agency rules',
-  '/trade-checker': 'NBA trade checker',
+  '/luxury-tax-calculator': 'NBA luxury tax calculator',
+  '/max-contract-calculator': 'NBA max contract calculator',
   '/guide': 'How to play',
   '/compare': 'Compare games',
 };
@@ -246,7 +247,7 @@ function navFor(page) {
     ['/', 'Home'],
     ['/guide', 'How to play'],
     [`/play?ref=guide-${ref}`, 'Play free'],
-    ['/trade-checker', 'NBA trade checker'],
+    ['/luxury-tax-calculator', 'Luxury tax calculator'],
     ...sources
       .map(([, slug]) => slug)
       .filter((slug) => slug !== page.slug)
