@@ -3,7 +3,8 @@ Allow: /
 Allow: /start
 Allow: /guide
 Allow: /compare
-Allow: /trade-checker
+Allow: /draft-lottery-simulator
+Allow: /cap-draft
 Allow: /luxury-tax-calculator
 Allow: /max-contract-calculator
 

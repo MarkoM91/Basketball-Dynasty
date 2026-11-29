@@ -243,9 +243,6 @@ export function LandingHeader({ logoLinksHome = true }: LandingChromeProps) {
           <Link to="/compare" className="btn btn-ghost landing-topbar-btn">
             Compare
           </Link>
-          <Link to="/trade-checker" className="btn btn-ghost landing-topbar-btn">
-            Trade checker
-          </Link>
         </nav>
       )}
     </header>
@@ -272,8 +269,11 @@ export function LandingFooter({ logoLinksHome = true }: LandingChromeProps) {
           <Link to="/compare" className="btn btn-ghost landing-guide-link">
             Compare
           </Link>
-          <Link to="/trade-checker" className="btn btn-ghost landing-guide-link">
-            Trade checker
+          <Link to="/cap-draft" className="btn btn-ghost landing-guide-link">
+            Cap Draft
+          </Link>
+          <Link to="/draft-lottery-simulator" className="btn btn-ghost landing-guide-link">
+            Lottery simulator
           </Link>
           <Link to="/luxury-tax-calculator" className="btn btn-ghost landing-guide-link">
             Luxury tax calculator
