@@ -27,7 +27,7 @@ When the AI counters, it's showing you its hand. A counter that strips out your 
 
 Value is only half of a trade. The other half is salary. Teams over the cap have to send out enough salary to cover what they take back, and teams over the apron face tighter limits still. Basketball Dynasty enforces NBA-style rules: the trade builder warns you when your cap blocks a deal, and contracts that have expired can't be traded until you re-sign the player.
 
-Salary also has a price beyond the contract. For a team over the tax line, every extra dollar adds luxury tax. The free [NBA luxury tax calculator](/luxury-tax-calculator) shows what one more contract really costs a taxpaying team.
+Salary also has a price beyond the contract. For a team over the tax line, every extra dollar adds luxury tax.
 
 ## Trade demands are a deadline
 
@@ -73,4 +73,4 @@ Yes, for teams over the cap. A team over the cap has to send out enough salary t
 
 ---
 
-*Internal links: → /luxury-tax-calculator, → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*
+*Internal links: → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*

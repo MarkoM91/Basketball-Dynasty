@@ -75,4 +75,4 @@ Licensing. The browser sims use generated players and fictional teams, which is 
 
 ---
 
-*Internal links to include in body: → /guides/first-season (beginner guide), → /guides/game-plan, → /guides/player-personalities, → /guides/trade-strategy, → /luxury-tax-calculator. CTA block after section 2 and at page end.*
+*Internal links to include in body: → /guides/first-season (beginner guide), → /guides/game-plan, → /guides/player-personalities, → /guides/trade-strategy, → /82-0-challenge. CTA block after section 2 and at page end.*

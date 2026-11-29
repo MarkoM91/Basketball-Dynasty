@@ -62,7 +62,7 @@ Timing matters as much as structure: align your contracts so your stars' deals a
 
 Once you're over the cap you can't bid with cap room. You can sign outside free agents only with the mid-level exception (once a season), the smaller taxpayer mid-level above the tax line, the bi-annual exception, or a minimum deal. Past the second apron, it's minimum deals only. Your own free agents are different: Bird rights let you re-sign them over the cap. A **Loyal** player re-signs for about 12% less; a **Mercenary** asks about 10% more.
 
-Trades follow salary-matching rules too, and a contract that has expired can't be traded until you re-sign the player. To see what a real NBA team's payroll costs in tax, try the free [NBA luxury tax calculator](/luxury-tax-calculator).
+Trades follow salary-matching rules too, and a contract that has expired can't be traded until you re-sign the player.
 
 ## When to go over budget — and when the bill comes due
 
@@ -84,4 +84,4 @@ Only with exceptions: the mid-level, the taxpayer mid-level, the bi-annual excep
 
 ---
 
-*Internal links: → /guides/nba-free-agency-rules, → /luxury-tax-calculator, → /guides/trade-strategy (cap-space arbitrage), → /guides/draft-scouting (rookie deals as the cap cheat code), → /guides/first-season. CTA: "Take over a cap sheet and fix it — play free, no signup."*
+*Internal links: → /guides/nba-free-agency-rules, → /guides/trade-strategy (cap-space arbitrage), → /guides/draft-scouting (rookie deals as the cap cheat code), → /guides/first-season. CTA: "Take over a cap sheet and fix it — play free, no signup."*
