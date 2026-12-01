@@ -86,7 +86,7 @@ function tickHiddenOverall(p: Player, trueOverall: number): number | undefined {
   return p.hiddenOverall + Math.sign(diff);
 }
 
-function developOnePlayer(p: Player, season: number): Player {
+export function developOnePlayer(p: Player, season: number): Player {
   const rand  = seededRand(p.id, season, 0);
   const rand2 = seededRand(p.id, season, 1);
   const rand3 = seededRand(p.id, season, 2);

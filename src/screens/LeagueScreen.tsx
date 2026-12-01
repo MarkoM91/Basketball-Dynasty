@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { getStandings, strategyLabel } from '../data/league';
 import { StandingsTable } from '../components/StandingsTable';
 import { useViewTeamRoster } from '../hooks/useViewTeamRoster';
+import { LeagueMovesPanel } from '../components/JobMarketPanel';
 import { useGameStore } from '../store/gameStore';
 import { Panel } from '../components/UI';
 
@@ -102,7 +103,9 @@ export function LeagueScreen() {
         <Panel><p className="body">Play regular-season games to sync league stat leaders.</p></Panel>
       )}
 
-      {leagueHeadlines.length > 0 && (
+      <LeagueMovesPanel limit={25} title="League moves" />
+
+      {leagueHeadlines.length > 0 && !league?.moves?.length && (
         <Panel>
           <p className="eyebrow">League movement</p>
           {leagueHeadlines.map((h) => (

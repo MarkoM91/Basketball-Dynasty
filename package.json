@@ -16,6 +16,7 @@
     "sync:rosters": "node scripts/refresh-current-rosters.mjs",
     "validate:rosters": "node scripts/validate-roster-snapshot.mjs",
     "validate:simulation": "node scripts/validate-dashboard-simulation.mjs",
+    "validate:living-league": "node scripts/validate-living-league.mjs",
     "validate:seo": "node scripts/validate-public-seo.mjs"
   },
   "dependencies": {

@@ -68,7 +68,7 @@ export const GUIDE_FAQ = [
   },
   {
     question: 'What happens if I get fired?',
-    answer: 'Job security tracks ownership patience. Deep runs extend your leash; expensive early exits shrink it. The franchise memory log records major decisions either way.',
+    answer: 'Job security tracks ownership patience. Deep runs extend your leash; expensive early exits shrink it. If it falls too far by the end of a season (never in your first year with a team), you are fired, but it is not game over: other teams make offers based on your record, and you can take over a new franchise in the same league. Win enough and better teams come calling anyway.',
   },
 ] as const;
 

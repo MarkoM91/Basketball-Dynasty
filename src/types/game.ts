@@ -602,6 +602,50 @@ export interface League {
   lastSeasonStandings?: { season: number; teams: LeagueTeam[] };
   /** Full rosters keyed by city|name — powers league-wide sim. */
   rosters?: Record<string, Player[]>;
+  /** League transaction log (AI trades, signings, retirements, GM hires), newest first. */
+  moves?: LeagueMove[];
+}
+
+export interface LeagueMove {
+  season: number;
+  week?: number;
+  kind: 'trade' | 'signing' | 'departure' | 'retirement' | 'gm';
+  text: string;
+}
+
+/** One finished season of the user's GM career. */
+export interface CareerSeason {
+  season: number;
+  team: string;
+  wins: number;
+  losses: number;
+  /** Playoff outcome, e.g. 'Champions', 'Finals exit', 'Missed playoffs'. */
+  result: string;
+}
+
+export interface GmCareer {
+  seasons: CareerSeason[];
+  firings: number;
+}
+
+export interface JobOffer {
+  teamId: string;
+  teamName: string;
+  record: string;
+  strategy: TeamStrategy;
+  bestPlayer: string;
+  /** What the new owner wants. */
+  pitch: string;
+  /** Starting job security there. */
+  security: number;
+}
+
+export interface JobMarket {
+  season: number;
+  status: 'fired' | 'courted';
+  offers: JobOffer[];
+  /** Set once the user has answered (accepted a job or stayed). */
+  resolved?: boolean;
 }
 
 export type FreeAgentPriority = 'winning' | 'money' | 'role' | 'market';
@@ -726,6 +770,10 @@ export interface Franchise {
   scenarioLastWindowSeason?: number;
   /** User team scoring averages from games you actually sim. */
   teamScoring?: { ppgFor: number; ppgAgainst: number; games: number };
+  /** The GM's career across every team managed. */
+  career?: GmCareer;
+  /** Firing or outside job offers after a season. */
+  jobMarket?: JobMarket;
 }
 
 export type ScenarioId =

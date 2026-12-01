@@ -8652,3 +8652,64 @@ h1, h2, h3,
 .md-results li.is-made .md-player {
   color: var(--off-white);
 }
+
+/* ═══ GM job market & league moves ═════════════════════════════════════════ */
+.job-rep {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--silver);
+}
+
+.job-offers {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.job-offer {
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-sm, 10px);
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.job-offer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-offer-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--silver);
+}
+
+.job-offer-pitch {
+  margin: 0;
+  font-size: 13px;
+}
+
+.job-offer .btn {
+  width: 100%;
+}
+
+.league-moves {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.league-moves li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
