@@ -45,7 +45,6 @@ import {
   ensureLeagueRosters,
   syncUserRosterToLeague,
   tickLeagueInjuries,
-  executeLeagueTrades,
   snapshotFinalStandings,
 } from '../engine/leagueWorld';
 import {
@@ -104,6 +103,9 @@ import {
 } from '../engine/leagueSimulation';
 import { buildLeagueStatSnapshot, estimateSeasonLine, initialTeamScoring } from '../engine/stats';
 import { fireCoach, generateCoachMarket, hireCoach } from '../engine/coaches';
+import { acceptJob, seasonEndCareer } from '../engine/jobMarket';
+import { settleAiFreeAgency, weeklyAiTrades } from '../engine/livingLeague';
+import { TRADE_DEADLINE_WEEK as AI_TRADE_DEADLINE } from '../engine/leagueSchedule';
 import { clearPartnerTradeAssetCache } from '../engine/tradeBuilder';
 import { declineRFAOffer, matchRFAOffer, seedRFAOffers } from '../engine/rfa';
 import {
@@ -252,6 +254,8 @@ interface GameStore {
   declineCoachContract: () => void;
   openFreeAgency: () => void;
   acceptDraftPickTrade: (offer: TradeOffer, pickNumber: number) => void;
+  acceptJobOffer: (teamId: string) => void;
+  stayInJob: () => void;
   submitDraftPickTrade: (proposal: TradeProposal, pickNumber: number) => void;
 }
 
@@ -710,6 +714,10 @@ export const useGameStore = create<GameStore>()(
     }
 
     if (franchise.phase === 'season_review') {
+      if (franchise.jobMarket?.status === 'fired' && !franchise.jobMarket.resolved) {
+        set({ screen: 'home', toast: 'You were fired. Choose your next job to start the new season.' });
+        return;
+      }
       const priorLeague = league;
       const priorPlayoffs = franchise.playoffs;
       const nextSeason = franchise.season + 1;
@@ -821,7 +829,7 @@ export const useGameStore = create<GameStore>()(
       next,
     );
     nextLeague = catchUpLeagueThroughWeek(nextLeague, next.leagueTeamId, next, franchise.week);
-    const tradeResult = executeLeagueTrades(nextLeague, next);
+    const tradeResult = weeklyAiTrades(nextLeague, next, franchise.week, AI_TRADE_DEADLINE);
     nextLeague = tradeResult.league;
     const tradeNews = tradeResult.headlines;
 
@@ -1040,6 +1048,7 @@ export const useGameStore = create<GameStore>()(
         batchUserGames,
       );
       nextLeague = catchUpLeagueThroughWeek(nextLeague, next.leagueTeamId, next, next.week);
+      nextLeague = weeklyAiTrades(nextLeague, next, next.week, AI_TRADE_DEADLINE).league;
       next = { ...next, week: next.week + 1 };
     }
 
@@ -1117,6 +1126,7 @@ export const useGameStore = create<GameStore>()(
       next.phase = 'season_review';
       next.seasonReview = buildSeasonReview(next, state);
       next.jobSecurity = state.userResult === 'Champions' ? 95 : Math.max(8, next.jobSecurity - 8);
+      Object.assign(next, seasonEndCareer(next, league));
       next.memory = [
         {
           id: uid('mem'),
@@ -1131,7 +1141,7 @@ export const useGameStore = create<GameStore>()(
       ];
       set({
         franchise: next,
-        toast: headline ?? `Playoffs complete. ${next.seasonReview.ownershipVerdict}`,
+        toast: next.jobMarket?.status === 'fired' ? 'Ownership has fired you. Other teams are calling.' : headline ?? `Playoffs complete. ${next.seasonReview.ownershipVerdict}`,
         screen: 'home',
       });
       return;
@@ -1176,6 +1186,7 @@ export const useGameStore = create<GameStore>()(
       next.phase = 'season_review';
       next.seasonReview = buildSeasonReview(next, state);
       next.jobSecurity = state.userResult === 'Champions' ? 95 : Math.max(8, next.jobSecurity - 8);
+      Object.assign(next, seasonEndCareer(next, league));
       next.memory = [
         {
           id: uid('mem'),
@@ -1190,7 +1201,7 @@ export const useGameStore = create<GameStore>()(
       ];
       set({
         franchise: next,
-        toast: headline ?? `Playoffs complete. ${next.seasonReview.ownershipVerdict}`,
+        toast: next.jobMarket?.status === 'fired' ? 'Ownership has fired you. Other teams are calling.' : headline ?? `Playoffs complete. ${next.seasonReview.ownershipVerdict}`,
         screen: 'home',
       });
       return;
@@ -1219,6 +1230,7 @@ export const useGameStore = create<GameStore>()(
       next.phase = 'season_review';
       next.seasonReview = buildSeasonReview(next, state);
       next.jobSecurity = state.userResult === 'Champions' ? 95 : Math.max(8, next.jobSecurity - 8);
+      Object.assign(next, seasonEndCareer(next, league));
       next.memory = [
         {
           id: uid('mem'),
@@ -1668,7 +1680,8 @@ export const useGameStore = create<GameStore>()(
     }
     let next = refreshCap(ai.franchise);
     next = { ...next, phase: 'training_camp', week: next.week + 1, cap: { ...next.cap, mleUsed: false, baeUsed: false } };
-    const nextLeague = syncUserTeam(syncUserRosterToLeague(ai.league, next), next);
+    const settled = settleAiFreeAgency(syncUserRosterToLeague(ai.league, next), next, ai.franchise.freeAgents);
+    const nextLeague = syncUserTeam(settled, next);
     set({
       franchise: next,
       league: nextLeague,
@@ -2010,6 +2023,29 @@ export const useGameStore = create<GameStore>()(
       screen: 'free_agency',
       toast: `${freeAgents.length} free agents available — real league talent plus unsigned vets.`,
     });
+  },
+
+  acceptJobOffer: (teamId) => {
+    const { franchise, league } = get();
+    if (!franchise || !league || franchise.phase !== 'season_review') return;
+    const moved = acceptJob(franchise, league, teamId);
+    if (!moved) return;
+    let next = refreshCap(moved.franchise);
+    next.startingFive = autoStartingFive(next);
+    const linked = linkLeagueToFranchise(next, moved.league);
+    next = { ...linked.franchise, leagueStats: buildLeagueStatSnapshot(linked.league, linked.franchise) };
+    set({
+      franchise: next,
+      league: syncUserRosterToLeague(linked.league, next),
+      screen: 'home',
+      toast: `Welcome to the ${next.city} ${next.name}. Your first draft is next.`,
+    });
+  },
+
+  stayInJob: () => {
+    const { franchise } = get();
+    if (!franchise?.jobMarket || franchise.jobMarket.status === 'fired') return;
+    set({ franchise: { ...franchise, jobMarket: { ...franchise.jobMarket, resolved: true } }, toast: 'You turned the offers down. Ownership noticed the loyalty.' });
   },
 
   acceptDraftPickTrade: (offer, pickNumber) => {

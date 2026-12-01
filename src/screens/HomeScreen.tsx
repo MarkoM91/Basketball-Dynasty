@@ -15,6 +15,7 @@ import { useViewTeamRoster } from '../hooks/useViewTeamRoster';
 import { useGameStore } from '../store/gameStore';
 import { MoraleChip, Panel, ProgressBar } from '../components/UI';
 import { remainingUserDraftSlots } from '../engine/draftPickTrade';
+import { JobMarketPanel, LeagueMovesPanel } from '../components/JobMarketPanel';
 
 function primaryCta(
   phase: string,
@@ -316,6 +317,10 @@ export function HomeScreen() {
           )}
         </Panel></div>
       )}
+
+      <JobMarketPanel />
+
+      {franchise.phase !== 'regular_season' && franchise.phase !== 'playoffs' && <LeagueMovesPanel limit={5} />}
 
       {pending && (
         <Panel warning>

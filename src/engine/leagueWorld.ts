@@ -16,6 +16,8 @@ import { seedLeagueRecords } from './leagueSimulation';
 import { teamRegularSeasonRecord } from './regularSeasonRecord';
 import { teamKey } from './draftOrder';
 import { DRAFT_TEAM_COUNT as DRAFT_ROUND_SIZE } from './draftNight';
+import { addMoves, aiTradeRound, developAndRetireLeague, starWalks } from './livingLeague';
+import type { LeagueMove } from '../types/game';
 
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
@@ -179,6 +181,7 @@ export function tickLeagueRosterContracts(league: League, userFranchise?: Franch
 
 export function runLeagueAiRenewals(league: League, userFranchise?: Franchise | null): League {
   let next = { ...league };
+  const moves: LeagueMove[] = [];
   for (const team of league.teams) {
     if (team.isUser) continue;
     let roster = getTeamRoster(next, team, userFranchise);
@@ -190,10 +193,14 @@ export function runLeagueAiRenewals(league: League, userFranchise?: Franchise | 
       }
       const star = p.overall >= team.starOverall - 2 || p.isStar;
       const badDeal = p.contract.annualSalary > marketSalary(p.overall, p.age) * 1.35;
+      const walks = (star || p.overall >= 80) && starWalks(p, team, league.season);
+      if (walks && p.overall >= 80) {
+        moves.push({ season: league.season, kind: 'departure', text: `${p.firstName} ${p.lastName} (${p.overall}) won't re-sign with the ${team.fullName} and heads to free agency.` });
+      }
       const renew =
-        star ||
-        (p.overall >= 78 && team.strategy !== 'rebuild' && team.strategy !== 'tank') ||
-        (p.overall >= 74 && !badDeal && Math.random() > 0.35);
+        !walks && star ||
+        (!walks && p.overall >= 78 && team.strategy !== 'rebuild' && team.strategy !== 'tank') ||
+        (!walks && p.overall >= 74 && !badDeal && Math.random() > 0.35);
       if (renew) {
         const years = p.overall >= 80 ? 3 : 2;
         const salary = Math.round(p.contract.annualSalary * (0.92 + Math.random() * 0.12));
@@ -216,7 +223,7 @@ export function runLeagueAiRenewals(league: League, userFranchise?: Franchise | 
     }
     next = setTeamRoster(next, team, kept.slice(0, ROSTER_SIZE));
   }
-  return syncTeamsFromRosters(next, userFranchise);
+  return addMoves(syncTeamsFromRosters(next, userFranchise), moves);
 }
 
 export function playerToFreeAgent(player: Player, fromTeam?: string): FreeAgent {
@@ -291,6 +298,7 @@ export function simLeagueFreeAgency(
 ): { league: League; headlines: string[]; remaining: FreeAgent[] } {
   let next = ensureLeagueRosters(league, userFranchise);
   const headlines: string[] = [];
+  const moves: LeagueMove[] = [];
   const pool = freeAgents.filter((fa) => !fa.signed && !signedIds.has(fa.id));
 
   for (const fa of pool.sort((a, b) => b.overall - a.overall)) {
@@ -353,9 +361,13 @@ export function simLeagueFreeAgency(
     if (faMarketTier(fa.overall) !== 'depth') {
       headlines.push(`${winner.fullName} signs ${playerName(fa)} (${fa.overall} OVR).`);
     }
+    if (fa.overall >= 76) {
+      const from = fa.formerTeam && fa.formerTeam !== winner.fullName ? `, leaving the ${fa.formerTeam}` : '';
+      moves.push({ season: league.season, kind: 'signing', text: `${playerName(fa)} (${fa.overall}) signs with the ${winner.fullName}${from}.` });
+    }
   }
 
-  next = syncTeamsFromRosters(next, userFranchise);
+  next = addMoves(syncTeamsFromRosters(next, userFranchise), moves);
   const remaining = freeAgents.map((fa) =>
     signedIds.has(fa.id) ? { ...fa, signed: true } : fa,
   );
@@ -620,7 +632,9 @@ export function advanceLeagueSeason(
   };
   league = ensureLeagueRosters(league, franchise);
   league = tickLeagueRosterContracts(league, franchise);
+  league = developAndRetireLeague(league, franchise, season);
   league = runLeagueAiRenewals(league, franchise);
+  league = aiTradeRound(league, franchise, 4, { season }).league;
 
   const userTeam = league.teams.find((t) => t.isUser);
   const balanced = seedLeagueRecords(league.teams, 0, userTeam?.id, { wins: 0, losses: 0 });
