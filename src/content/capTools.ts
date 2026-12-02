@@ -49,6 +49,17 @@ export const PERFECT_SEASON_FAQ = [
   },
 ];
 
+/**
+ * 2027 lottery odds under the 3-2-1 format, from 2,000,000 simulated lotteries with
+ * src/engine/nbaLottery.ts (no team ineligible for No. 1). Percentages; picks 1–16.
+ */
+export const LOTTERY_ODDS_2027 = [
+  { slots: '1–3', who: 'Three worst records', balls: 2, first: 5.4, top4: 22.2, top8: 46.2, avg: 8.1, lowest: 12 },
+  { slots: '4–10', who: 'Other non-play-in teams', balls: 3, first: 8.1, top4: 31.7, top8: 60.7, avg: 7.4, lowest: 16 },
+  { slots: '11–14', who: '9th and 10th play-in seeds', balls: 2, first: 5.4, top4: 22.2, top8: 46.1, avg: 9.1, lowest: 16 },
+  { slots: '15–16', who: 'Lost the 7-vs-8 play-in game', balls: 1, first: 2.7, top4: 11.6, top8: 26.2, avg: 11.6, lowest: 16 },
+] as const;
+
 export const MOCK_DRAFT_FAQ = [
   {
     question: 'How does the 2027 mock draft simulator work?',
@@ -57,6 +68,10 @@ export const MOCK_DRAFT_FAQ = [
   {
     question: 'How is the 2027 draft order set?',
     answer: 'Under the new rules, all 16 lottery picks are drawn. Picks 17 to 30 go to the other teams, worst record first. In round 2, the lottery order is reversed for picks 31 to 46, then the other teams pick worst record first.',
+  },
+  {
+    question: 'What are the 2027 NBA draft lottery odds?',
+    answer: 'Under the new 3-2-1 format, each of the seven non-play-in teams outside the bottom three has an 8.1% chance at No. 1. The three worst teams and the four 9th and 10th play-in seeds have 5.4% each, and the two teams that lose the 7-vs-8 play-in game have 2.7%. The three worst teams can fall no lower than 12th.',
   },
   {
     question: 'Are traded picks included?',

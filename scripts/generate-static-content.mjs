@@ -13,6 +13,7 @@ const sources = [
   ['scripts/static-content/06-game-plan-guide.md', '/guides/game-plan'],
   ['scripts/static-content/07-player-personalities-guide.md', '/guides/player-personalities'],
   ['scripts/static-content/08-nba-free-agency-rules.md', '/guides/nba-free-agency-rules'],
+  ['scripts/static-content/09-nba-trade-eligibility.md', '/guides/nba-trade-eligibility'],
 ];
 
 /**
@@ -234,6 +235,7 @@ const NAV_LABELS = {
   '/guides/game-plan': 'Game plan guide',
   '/guides/player-personalities': 'Player personalities',
   '/guides/nba-free-agency-rules': 'NBA free agency rules',
+  '/guides/nba-trade-eligibility': 'NBA trade eligibility dates',
   '/mock-draft-simulator': '2027 NBA mock draft simulator',
   '/82-0-challenge': '82-0 Challenge',
   '/guide': 'How to play',

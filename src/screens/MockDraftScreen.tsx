@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LandingFooter, LandingHeader } from '../components/LandingChrome';
 import { NbaToolsNav } from '../components/NbaToolsNav';
-import { MOCK_DRAFT_FAQ } from '../content/capTools';
+import { LOTTERY_ODDS_2027, MOCK_DRAFT_FAQ } from '../content/capTools';
 import { NBA_ROSTERS, NBA_TEAMS } from '../data/nbaToolData';
 import { PROSPECTS_2027, PROSPECTS_UPDATED } from '../data/draftProspects2027';
 import { runLottery } from '../engine/nbaLottery';
@@ -181,6 +181,46 @@ export function MockDraftScreen() {
             </ol>
           </section>
         )}
+
+        <section className="tc-side panel md-odds" aria-labelledby="md-odds-title">
+          <h2 id="md-odds-title" className="title-md">2027 NBA draft lottery odds</h2>
+          <p className="body">
+            The new 3-2-1 lottery draws all 16 picks. The worst teams no longer have the best odds: finishing
+            just outside the bottom three gives the best chance at No. 1.
+          </p>
+          <div className="md-odds-wrap">
+            <table className="md-odds-table">
+              <thead>
+                <tr>
+                  <th scope="col">Lottery spot</th>
+                  <th scope="col">Balls</th>
+                  <th scope="col">No. 1</th>
+                  <th scope="col">Top 4</th>
+                  <th scope="col" className="md-odds-wide">Top 8</th>
+                  <th scope="col" className="md-odds-wide">Avg. pick</th>
+                  <th scope="col">Lowest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LOTTERY_ODDS_2027.map((row) => (
+                  <tr key={row.slots}>
+                    <th scope="row">{row.slots}<small>{row.who}</small></th>
+                    <td>{row.balls}</td>
+                    <td><strong>{row.first}%</strong></td>
+                    <td>{row.top4}%</td>
+                    <td className="md-odds-wide">{row.top8}%</td>
+                    <td className="md-odds-wide">{row.avg}</td>
+                    <td>{row.lowest}th</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="tc-hint">
+            Odds per team, from 2,000,000 simulated lotteries with the 37-ball format. Lottery spot 1 is the worst
+            record. A team that won No. 1 the year before can't win it again; its odds go to the others.
+          </p>
+        </section>
 
         <section className="guide-faq" aria-labelledby="md-faq-title">
           <h2 id="md-faq-title" className="title-md landing-seo-title">Mock draft FAQ</h2>

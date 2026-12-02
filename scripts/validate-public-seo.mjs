@@ -34,7 +34,7 @@ const pages = [
     path: '/mock-draft-simulator',
     file: 'mock-draft-simulator.html',
     h1: '2027 NBA mock draft simulator',
-    content: ['Start the draft', 'Mock draft FAQ', 'Tyran Stokes'],
+    content: ['Start the draft', 'Mock draft FAQ', 'Tyran Stokes', '2027 NBA draft lottery odds', '8.1%'],
     links: ['/', '/start', '/82-0-challenge'],
     schema: ['WebApplication', 'FAQPage', 'Organization', 'VideoGame'],
   },

@@ -73,4 +73,4 @@ Yes, for teams over the cap. A team over the cap has to send out enough salary t
 
 ---
 
-*Internal links: → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*
+*Internal links: → /guides/nba-trade-eligibility, → /guides/salary-cap (cap mechanics behind trades), → /guides/player-personalities, → /guides/first-season, → /guides/draft-scouting. CTA: "Test your trade instincts against an AI that says no — play free."*

@@ -8713,3 +8713,52 @@ h1, h2, h3,
   font-size: 13px;
   line-height: 1.4;
 }
+
+/* ═══ Mock draft: lottery odds table ═══════════════════════════════════════ */
+.md-odds .body {
+  margin: 8px 0 12px;
+}
+
+.md-odds-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-odds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.md-odds-table th,
+.md-odds-table td {
+  padding: 8px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  white-space: nowrap;
+}
+
+.md-odds-table thead th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--silver);
+}
+
+.md-odds-table th[scope='row'],
+.md-odds-table thead th:first-child {
+  text-align: left;
+}
+
+.md-odds-table th[scope='row'] small {
+  display: block;
+  font-weight: 400;
+  color: var(--silver);
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .md-odds-wide {
+    display: none;
+  }
+}
