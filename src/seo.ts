@@ -58,7 +58,7 @@ export const PUBLIC_PAGES: Record<
   '/mock-draft-simulator': {
     title: '2027 NBA Mock Draft Simulator (New Lottery Rules) | Basketball Dynasty',
     description:
-      'Free 2027 NBA mock draft simulator: run the new 3-2-1 lottery, then draft real prospects for your team while AI teams pick by talent and need. One or two rounds.',
+      'Free 2027 NBA mock draft simulator with the new 3-2-1 lottery odds: run the lottery, then draft real prospects for your team while AI teams pick by talent and need.',
     h1: '2027 NBA mock draft simulator',
     changefreq: 'weekly',
     priority: 0.9,
@@ -91,6 +91,7 @@ export const PUBLIC_GUIDE_ARTICLES = [
   { href: '/guides/game-plan/', title: 'Game plan guide', description: 'Set pace, offense, defense and rotation for each opponent, and manage fatigue and rest.' },
   { href: '/guides/player-personalities/', title: 'Player personalities', description: 'What each trait does, and how to handle Divas, ring chasers and trade demands.' },
   { href: '/guides/nba-free-agency-rules/', title: 'How NBA free agency works', description: 'Cap room, the mid-level exception and Bird rights, with the 2026-27 numbers.' },
+  { href: '/guides/nba-trade-eligibility/', title: 'NBA trade eligibility dates', description: 'Who can be traded on December 15 and January 15, and the February 11 deadline.' },
 ] as const;
 
 export const LANDING_FAQ = [
